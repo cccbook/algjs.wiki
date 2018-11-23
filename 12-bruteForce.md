@@ -130,6 +130,8 @@ x= 6.16000000011383  f(x)= 0.0007240722293772872
 
 ## 雜湊現金 -- 區塊鏈挖礦
 
+範例程式： https://github.com/cccbook/algjs/blob/master/code/12-bruteForce/digitalcach/mining.js
+
 ```js
 const crypto = require('crypto');
 
@@ -144,7 +146,7 @@ function hash (text) {
 
 function mining(record) {
   for (var nonce=0; nonce<1000000000000; nonce++) {
-    record.nonce = nonce.toString(16)
+    record.nonce = nonce
     let h = hash(JSON.stringify(record))
     if (h.startsWith('00000')) return { nonce: nonce, hash: h }
   }
@@ -156,10 +158,12 @@ console.log(mining(record))
 執行結果:
 
 ```
-$ node mining.js
-{ nonce: 80961,
-  hash:
-   '00000527c96e03acf4c37124d2485cc97192d0c66fb51e68bc5ee0e7067b9f30' }
+$ node mining
+{ nonce: 419709,
+  hash: '000000b464c7f27bf31e475758e614f189742772fd4f137424de8df9a56d9b5b' }
+$ node mining
+{ nonce: 419709,
+  hash: '000000b464c7f27bf31e475758e614f189742772fd4f137424de8df9a56d9b5b' }
 ```
 
 ## 《布林邏輯滿足問題》(SAT) 
