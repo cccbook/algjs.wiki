@@ -1,7 +1,57 @@
 # 第 13 章 - 數值算法 Numerical 
 
-# 數值表示法
+## 微分
 
+* https://github.com/cccbook/algjs/blob/master/code/13-numerical/calculus/diff.js
+
+```js
+var diff = function (f, x, dx = 0.000000001) {
+  var dy = f(x + dx) - f(x - dx)
+  return dy / (dx + dx)
+}
+
+console.log('diff(sin(x), pi/3) = ', diff(Math.sin, Math.PI / 3))
+console.log('cos(pi/3) = ', Math.cos(Math.PI / 3))
+```
+
+執行結果
+
+```
+$ node diff
+diff(sin(x), pi/3) =  0.5000000413701855
+cos(pi/3) =  0.5000000000000001
+```
+
+## 積分
+
+```js
+// 積分 integral calculus
+var integral = function (f, a, b, dx = 0.01) {
+  var area = 0.0
+  for (var x = a; x < b; x = x + dx) {
+    area = area + f(x) * dx
+  }
+  return area
+}
+
+console.log('integral(sqrt, 0, 1) =', integral(Math.sqrt, 0, 1))
+console.log('integral(sin,  0, pi) =', integral(Math.sin, 0, Math.PI))
+
+```
+
+執行結果
+
+```
+$ node integral
+integral(sqrt, 0, 1) = 0.6614629471031478
+integral(sin,  0, pi) = 1.9999900283082583
+```
+
+## 偏微分
+
+
+
+## 數值表示法
 
 ## 浮點數
 
