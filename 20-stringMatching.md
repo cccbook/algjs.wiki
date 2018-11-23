@@ -26,11 +26,11 @@ Eliza 是最早出現的聊天程式之一，該程式曾經成功的欺騙過�
 
 以下是筆者自己與聊天程式對談的一個聊天過程的畫面，當您輸入完每一句後請按下 「enter 鍵」或「送出鈕」，等待程式回答。
 
-![圖、與本聊天程式對談的畫面](eliza_talkto2.png)
+![圖、與本聊天程式對談的畫面](https://cccbook.github.io/algjs/code/20-stringMatching/eliza_talkto2.png)
 
 如果想試用一下這個程式，可以連線到筆者的下列網頁，試著與「中文網頁版的 Eliza」 聊聊天。
 
-* <https://dl.dropboxusercontent.com/u/101584453/web/ai/code/eliza/talkto.htm>
+* https://cccbook.github.io/algjs/code/20-stringMatching/eliza.html
 
 ### 原始程式碼：talkto.htm
 
