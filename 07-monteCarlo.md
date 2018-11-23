@@ -7,6 +7,38 @@
 舉例而言，假如我們不知道半徑為 1 的圓形面積，那麼就可以利用亂數隨機取樣 1百萬個 X=random(-1...1), Y=random)(-1...1) 之間的的值，然後看看有多少點落在 x^2 + y^2 <=1 的範圍之內來計算 P(在圓之內)。最後利用 4 * P(在圓之內) 就可以計算出該圓形的面積。
 
 
+## 用蒙地卡羅法算 Pi
+
+* 程式範例： https://github.com/cccbook/algjs/blob/master/code/07-monteCarlo/pi/monteCarloPi.js
+
+
+```js
+function monteCarloPi(n) {
+  let hits = 0
+  for (let i=0;i<n; i++) {
+    let x = Math.random()
+    let y = Math.random()
+    if (x*x+y*y <= 1) hits++
+  }
+  return 4*(hits/n)
+}
+
+console.log('MonteCarloPi(100000)=', monteCarloPi(100000))
+```
+
+執行結果
+
+```
+$ node monteCarloPi.js
+MonteCarloPi(100000)= 3.14056
+$ node monteCarloPi.js
+MonteCarloPi(100000)= 3.14228
+$ node monteCarloPi.js
+MonteCarloPi(100000)= 3.14628
+```
+
+<!--
+
 ## 貝氏網路 (Bayesian Network)
 
 貝氏網路是用來描述機率因果關係的網路，對於一個已知的貝氏網路 (Bayesian Network)，其中的某個樣本 $$(x_1, ..., x_n)$$  的機率可以用下列算式表示
@@ -55,6 +87,8 @@ $$\arg\max_y P(y|x,h)$$
 $$
 \begin{aligned}\sum_z P(Z=z|x,h) L(x,Z=z|h) &= \sum_z \frac{P(x,Z=z,h)}{P(x,h)} \log P(x,Z=z|h) \\&= \frac{1}{P(x,h)} \sum_z P(x,Z=z,h) \log P(x,Z=z|h) \\&= \frac{1}{P(x,h)}H(x,Z|h)\end{aligned}
 $$
+
+-->
 
 
 
