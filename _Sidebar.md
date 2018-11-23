@@ -21,5 +21,5 @@
 19. [遞迴下降法](19-recursiveDescendent)
 20. [字串比對法](20-stringMatching)
 21. [框架填充法](21-slotFilling)
-22. [加密演算法](22-cryptography)
+22. [密碼學算法](22-cryptography)
 23. [轉換化約法](23-reduction)
