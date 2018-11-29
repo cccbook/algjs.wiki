@@ -4,20 +4,20 @@
 
 話說《迭代法》，感覺非常神奇，但是說穿了很簡單！
 
-迭代法的關鍵，可以說是一種《函數不動點》的尋找！ 
+迭代法的關鍵，可以說是一種《函數不動點》的尋找，也就是尋找符合條件 x=f(x) 的 x 值。
 
-$$x=f(x)$$
+透過反覆計算 x[k+1] = f(x[k]) 的方式，假如最後達到收斂，那麼我們就知道該 x 值會是 x=f(x) 的解答。
 
-$$x_2 =f(x_1)$$
+以下是迭代法的計算過程：
 
-$$x_3 =f(x_2)$$
-
+```
+x2 =f(x1)
+x3 =f(x2)
 ... 
+x[k+1] =f(x[k])
+```
 
-$$x_{k+1} =f(x_k)$$
-
-
-所謂的不動點，就是 x=f(x) 這樣一個方程式。我們從 k=0 開始反覆用 $$x_{k+1} =f(x_k)$$ 去找下一個 $$x_{k+1}$$，當我們找到符合 x_{k+1} =f(x_k) 的 x 時， x 基本上就定住了，這時我們找到的 x 就是 x=f(x) 的一個解答！
+所謂的不動點，就是 x=f(x) 這樣一個方程式。我們從 k=0 開始反覆用 x[k+1] =f(x[k]) 去找下一個 x[k+1]，當我們找到符合 x[k+1] =f(x[k]) 的 x 時， x 基本上就定住了，這時我們找到的 x 就是 x=f(x) 的一個解答！
 
 問題是，如果我們並非想找 f(x)=x 的解，而是 f(x)=0 的解呢？ 那該怎麼辦？
 
@@ -27,20 +27,21 @@ $$x_{k+1} =f(x_k)$$
 
 當然、迭代的形式不只一種， 對於 f(x)=0，以下都是可以用的迭代形式。
 
+```
+x=f(x)+x
 
-$$x=f(x)+x$$
+x^2=f(x)+x^2 => x=(f(x)+x^2)/x
 
-$$x^2=f(x)+x^2 => x=\frac{f(x)+x^2}{x}$$
+3x^3=f(x)+3x^3 => x=(f(x)+3x^3)/(3x^2)
 
-$$3x^3=f(x)+3x^3 => x=\frac{f(x)+3x^3}{3x^2}$$
-
-$$f(x)/4=0 => x=x-f(x)/4$$
+f(x)/4=0 => x= (x-f(x))/4
+```
 
 於是、您只要選擇一個起點， 像是 x=3 ，然後開始反複套用迭代公式，看看是否會收斂就行了！
 
 假如我們的迭代公式是 x=g(x)，那麼只要隨便選一個起點，例如 x1=3，然後用 x2 =g(x1)，x3=g(x2) … 一直算下去，直到收斂為止。
 
-以下是一個迭代法的程式範例， 用來尋找 $$x*x-4*x+1$$ 的解！
+以下是一個迭代法的程式範例， 用來尋找 x*x-4*x+1 的解！
 
 ```javascript
 function f(x) { return x*x-4*x+1; }
@@ -48,24 +49,24 @@ function f(x) { return x*x-4*x+1; }
 function g(x) { return x-f(x)/4; }
 
 function isolve(g, x) {
-	console.log("x=", x);
+  console.log("x=", x);
   for (var i=0; i<100000; i++) {
     if (Math.abs(x-g(x)) < 0.001)
       return x;
     x = g(x);
-	  console.log("x=", x);
+    console.log("x=", x);
   }
-	return x;
+  return x;
 }
 
-var x = isolve(g, 1);
-console.log("x=", x, "f(x)=", f(x));
+var x = isolve(g, 1)
+console.log("x=", x, "f(x)=", f(x))
 ```
 
 執行結果：
 
 ```
-D:\Dropbox\gitbook\rlab\code\solveEquation>node iteration.js
+$ node iteration.js
 x= 1
 x= 1.5
 x= 2.1875
@@ -106,7 +107,7 @@ for (var i=0; i<20; i++) {
 執行結果
 
 ```
-D:\Dropbox\cccwd\db\sc1\code>node iterative
+$ node iterative
 x1: 3 x2 1.5 x3 2
 x1: 1 x2 1.6875 x3 1.75
 x1: 3 x2 1.7255859375 x3 1.7321428571428572
