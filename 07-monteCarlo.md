@@ -11,6 +11,8 @@
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Pi_30K.gif/330px-Pi_30K.gif)
 
+> 上圖來自維基百科 https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Pi_30K.gif/330px-Pi_30K.gif
+
 以下是用用蒙地卡羅法計算 Pi 的程式碼。
 
 * 程式範例： https://github.com/cccbook/algjs/blob/master/code/07-monteCarlo/pi/monteCarloPi.js
