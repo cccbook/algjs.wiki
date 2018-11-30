@@ -9,6 +9,8 @@
 
 舉例而言，假如我們不知道半徑為 1 的圓形面積，那麼就可以利用亂數隨機取樣 1百萬個介於 0 到 1 之間的 (x,y) 值，然後看看有多少點落在圓內 (x^2 + y^2 <=1) 來計算 P。最後利用 4 * P(在圓之內) 就可以計算出該圓形的面積。
 
+![](https://en.wikipedia.org/wiki/Monte_Carlo_method#/media/File:Pi_30K.gif)
+
 以下是用用蒙地卡羅法計算 Pi 的程式碼。
 
 * 程式範例： https://github.com/cccbook/algjs/blob/master/code/07-monteCarlo/pi/monteCarloPi.js
