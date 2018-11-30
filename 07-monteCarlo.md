@@ -87,7 +87,7 @@ module.exports = P
 
 假如
 
-```
+```js
 // 參考： 自然語言處理 -- Hidden Markov Model http://cpmarkchang.logdown.com/posts/192352
 const P = require('./prob')
 function markov(s) {
