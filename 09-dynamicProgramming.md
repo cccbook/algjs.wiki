@@ -57,7 +57,9 @@ console.log("c(60,30)=", c(60,30))
 
 Vladimir Levenshtein 在 1965 年提出了《字串編輯距離》的問題並給了一個演算法進行計算，因此 《字串編輯距離》被稱為 Levenshtein distance。
 
-關於字串編輯距離的詳細描述請參考 [Wikipedia: Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) 。
+關於字串編輯距離的詳細描述請參考 [Wikipedia: Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) ，以下是實作程式。
+
+檔案： editDistance.js
 
 ```js
 function editDistance (a, b){
