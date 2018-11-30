@@ -111,6 +111,55 @@ $ node markov.js
 P(["b","a","b","b"])=0.06
 ```
 
+上述馬可夫鏈的機率，是用確定性的計算方法算出的，並不算是『蒙地卡羅法』，因為所謂的蒙地卡羅法是用『亂數』模擬後進行統計的方法，上述方法沒有『亂數模擬』。
+
+## 蒙地卡羅馬可夫算法
+
+接著我們用『亂數模擬』的方法來模擬上述『馬可夫鏈』問題，程式碼如下：
+
+```js
+const P = require('./prob')
+
+const rnd = Math.random
+function mcmc(s) { // Monte Carlo Markov Chain
+  if (rnd() > P[s[0]]) return 0
+  for (let i=1; i<s.length; i++) {
+    let key = s[i-1]+'=>'+s[i]
+    if (rnd() > P[key]) return 0
+  }
+  return 1
+}
+
+function markov(s, n) {
+  let pass = 0
+  for (let i=0; i<n; i++) {
+    pass += mcmc(s)
+  }
+  return pass/n;
+}
+
+const seq = ['b', 'a', 'b', 'b']
+
+console.log('P(%j)=%d', seq, markov(seq, 100000))
+
+```
+
+執行結果
+
+```
+$ node mcmc
+P(["b","a","b","b"])=0.06019
+$ node mcmc
+P(["b","a","b","b"])=0.06103
+$ node mcmc
+P(["b","a","b","b"])=0.05955
+```
+
+## 結語
+
+當問題很單純，而且我們知道簡單明確的算式時，不需要使用『蒙地卡羅法』，但是若問題很複雜，沒有明確簡單的算式時，用蒙地卡羅法就是個好的選擇！
+
+透過隨機模擬的方式，可以用統計法計算出很多分布的機率，這就是蒙地卡羅法！
 
 <!--
 
