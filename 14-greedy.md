@@ -39,7 +39,7 @@
 // See http://en.wikipedia.org/wiki/Kruskal's_algorithm
 // and http://programmingpraxis.com/2010/04/06/minimum-spanning-tree-kruskals-algorithm/
 
-var nodes = ["A", "B", "C", "D", "E", "F", "G"];
+var nodes = ["A", "B", "C", "D", "E", "F", "G"]
 var edges = [
     ["A", "B", 7], ["A", "D", 5],
     ["B", "C", 8], ["B", "D", 9], ["B", "E", 7],
@@ -62,7 +62,7 @@ function minimalSpanningTree(nodes, edges) {
     var t2 = nodeSet[n2]
     if (t1 != t2) {
       var t = t1.concat(t2)
-      nodeSet[n1] = nodeSet[n2] = t1
+      nodeSet[n1] = nodeSet[n2] = t
       mst.push(edge)
       if (mst.length == nodes.length-1) break
     }
@@ -70,8 +70,7 @@ function minimalSpanningTree(nodes, edges) {
   return mst
 }
 
-console.log(minimalSpanningTree(nodes, edges));
-
+console.log(minimalSpanningTree(nodes, edges))
 ```
 
 執行結果：
