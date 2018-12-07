@@ -53,6 +53,59 @@ x= 0.2679481506347656  f(x)= 0.0000036088895285502076
 
 而且二分搜尋法並不是找出所有的根，而是只找出一個根，這和暴力法找範圍內全部的根有所不同！
 
-現在、我們已經學過兩個方法了， 而且這兩個方法都要先鎖定一個範圍，這種鎖定範圍的方法，稱為《界定法》 (Bracketing Method) 。
 
-接著， 讓我們看看另外一類的方法， 這種方法不需要鎖定範圍，因此稱為《開放式方法》！
+## 合併排序
+
+檔案： mergesort.js
+
+```js
+function sort(array) {
+  var length = array.length,
+      mid    = Math.floor(length * 0.5),
+      left   = array.slice(0, mid),
+      right  = array.slice(mid, length)
+
+  if(length === 1) return array
+  return merge(sort(left), sort(right))
+}
+
+function merge(left, right) {
+  var result = [];
+  while(left.length || right.length) {
+    if(left.length && right.length) {
+      (left[0] < right[0]) ? result.push(left.shift()) : result.push(right.shift());
+    } else if (left.length) {
+      result.push(left.shift());
+    } else {
+      result.push(right.shift());
+    }
+  }
+  return result;
+}
+
+module.exports = sort
+
+```
+
+測試程式：
+
+```js
+const msort = require('./mergesort')
+
+console.log(msort([3,7,2,9,5,1,8,4]))
+
+```
+
+執行結果
+
+```
+$ node sortTest
+[ 1, 2, 3, 4, 5, 7, 8, 9 ]
+```
+
+## 結語
+
+以上我們用『二分搜尋』與『合併排序』，示範了 『分割擊破法』 (Divide & Conquer) 的想法，當然還有更多問題可以使用『分割擊破法』來處理，像是『離散傅立葉轉換』DFT 若改用『分割擊破法』實作成『快速傅立葉轉換』FFT，那就可以將複雜度由原本的 O(n^2) 改進為 O(n log n) ，所以有時候我們還可以透過『分割擊破法』來加快演算法的速度！
+
+
+
