@@ -85,6 +85,135 @@ $ node minimalSpanningTree.js
   [ 'B', 'C', 8 ] ]
 ```
 
+## 霍夫曼編碼法
+
+檔案: HuffmanCode.js
+
+```js
+// https://gist.github.com/1995eaton/86f10f4d0247b4e4e65e
+class Heap {
+  constructor (fn) {
+    this.fn = fn
+    this.items = []
+  }
+  swap(i, j) {
+    this.items[i] = [
+      this.items[j],
+      this.items[j] = this.items[i]
+    ][0]
+  }
+  bubble(index) {
+    var parent = ~~((index - 1) / 2)
+    if (this.item(parent) < this.item(index)) {
+      this.swap(index, parent)
+      this.bubble(parent)
+    }
+  }
+  item(index) {
+    return this.fn(this.items[index])
+  }
+  pop() {
+    return this.items.pop()
+  }
+  sift(index, end) {
+    var child = index * 2 + 1
+    if (child < end) {
+      if (child + 1 < end && this.item(child + 1) > this.item(child)) {
+        child++
+      }
+      if (this.item(index) < this.item(child)) {
+        this.swap(index, child)
+        return this.sift(child, end)
+      }
+    }
+  }
+  push() {
+    var lastIndex = this.items.length
+    for (var i = 0; i < arguments.length; i++) {
+      this.items.push(arguments[i])
+      this.bubble(lastIndex++)
+    }
+  }
+  length() {
+    return this.items.length
+  }
+}
+
+var Huffman = {
+  encode: function(data) {
+    var prob = {}
+    var tree = new Heap((e)=>e[0])
+    for (var i = 0; i < data.length; i++) {
+      if (prob.hasOwnProperty(data[i])) {
+        prob[data[i]]++
+      } else {
+        prob[data[i]] = 1
+      }
+    }
+    Object.keys(prob).sort((a, b) => ~~(Math.random() * 2))
+                     .forEach((e) => tree.push([prob[e], e]))
+    while (tree.length() > 1) {
+      var first = tree.pop(), second = tree.pop()
+      tree.push([first[0] + second[0], [first[1], second[1]]])
+    }
+    var dict = {}
+    var recurse = function(root, string) {
+      if (root.constructor === Array) {
+        recurse(root[0], string + '0')
+        recurse(root[1], string + '1')
+      } else {
+        dict[root] = string
+      }
+    }
+    tree.items = tree.pop()[1]
+    recurse(tree.items, '')
+    var result = ''
+    for (var i = 0; i < data.length; i++) {
+      result += dict[data.charAt(i)]
+    }
+    var header = Object.keys(dict).map(function(e) {
+      return e.charCodeAt(0) + '|' + dict[e]
+    }).join('-')
+    return {header:header, result:result}
+  },
+  decode: function(h) {
+    var data = h.result.split(''), header = {}
+    h.header.split('-').forEach(function(e) {
+      var values = e.split('|')
+      header[values[1]] = String.fromCharCode(values[0])
+    })
+    var result = ''
+    while (data.length) {
+      var i = 0, cur = ''
+      while (data.length) {
+        cur += data.shift()
+        if (header.hasOwnProperty(cur)) {
+          result += header[cur]
+          break
+        }
+      }
+    }
+    return result
+  }
+}
+
+var enc = Huffman.encode('TESTTESTTESTTESTTESTTESTTESTTEST123abc')
+console.log('encode=', enc)
+var dec = Huffman.decode(enc)
+console.log('decode=', dec)
+
+```
+
+執行結果
+
+```
+$ node huffmanCode.js
+encode= { header: '49|1010-50|1001-51|1101-84|0-98|10000-99|10001-83|1011-69|1100-97|111',
+  result: '011001011001100101100110010110011001011001100101100110010110011001011001100101101010100111011111000010001' }
+decode= TESTTESTTESTTESTTESTTESTTESTTEST123abc
+```
+
+
 ## 參考
 
 * https://en.wikipedia.org/wiki/Greedy_algorithm
