@@ -213,19 +213,6 @@ console.log('decode=', dec)
 ```
 $ node huffmanCode.js
 encode= { emap:
-   { '1': '1000000',
-     '2': '10001',
-     '3': '100001',
-     T: '0',
-     c: '1000001',
-     b: '10010',
-     a: '10011',
-     E: '101',
-     S: '11' },
-  result: '0101110010111001011100101110010111001011100101110010111010000001000110000110011100101000001' }
-decode= TESTTESTTESTTESTTESTTESTTESTTEST123abc
-csienqu-teacher:huffmanCode csienqu$ node huffmanCode.js
-encode= { emap:
    { '1': '10001',
      '2': '1000001',
      '3': '1000000',
