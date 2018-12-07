@@ -87,19 +87,26 @@ $ node minimalSpanningTree.js
 檔案: HuffmanCode.js
 
 ```js
-// https://gist.github.com/1995eaton/86f10f4d0247b4e4e65e
-class Heap {
+// 程式修改自 -- https://gist.github.com/1995eaton/86f10f4d0247b4e4e65e
+
+// 參考 -- https://en.wikipedia.org/wiki/Binary_heap
+/* 堆積：
+插入節點: 在陣列的最末尾插入新節點。然後自下而上調整子節點與父節點（稱作 bubble-up 或 sift-up）
+         比較當前節點與父節點，不滿足「堆積性質」則交換。從而使得當前子樹滿足二元堆積的性質。
+         時間複雜度為 O(log n)。
+刪除樹根：刪除時，把堆積儲存的最後那個節點移到填在根節點處。再從上而下調整父節點與它的子節點。
+*/
+class Heap { // 堆積結構 Heap
   constructor (fn) {
-    this.fn = fn
-    this.items = []
+    this.fn = fn    // fn 會取得排序欄位值
+    this.items = [] // items 為存放堆積的陣列
   }
   swap(i, j) {
-    this.items[i] = [
-      this.items[j],
-      this.items[j] = this.items[i]
-    ][0]
+    let t = this.items[i]
+    this.items[i] = this.items[j]
+    this.items[j] = t
   }
-  bubble(index) {
+  bubble(index) { // 冒泡調整，將大的往上調
     var parent = ~~((index - 1) / 2)
     if (this.item(parent) < this.item(index)) {
       this.swap(index, parent)
@@ -140,6 +147,7 @@ var Huffman = {
   encode: function(data) {
     var prob = {}
     var tree = new Heap((e)=>e[0])
+    // 計算每個字出現的頻率
     for (var i = 0; i < data.length; i++) {
       if (prob.hasOwnProperty(data[i])) {
         prob[data[i]]++
@@ -147,45 +155,45 @@ var Huffman = {
         prob[data[i]] = 1
       }
     }
+    // 將整個陣列順序打亂，然後放進堆積中（節點：以 [出現次數, 字元] 的方式儲存。
     Object.keys(prob).sort((a, b) => ~~(Math.random() * 2))
                      .forEach((e) => tree.push([prob[e], e]))
-    while (tree.length() > 1) {
-      var first = tree.pop(), second = tree.pop()
-      tree.push([first[0] + second[0], [first[1], second[1]]])
+    while (tree.length() > 1) { // 當還沒有全部形成一棵樹 （還有很多棵）的時候
+      var first = tree.pop(), second = tree.pop()              // 取出頻率最小的兩個
+      tree.push([first[0] + second[0], [first[1], second[1]]]) // 將兩者合併成一個
     }
+    // 上面迴圈完成後，樹已經建好了，開始進行編碼！
     var dict = {}
     var recurse = function(root, string) {
       if (root.constructor === Array) {
-        recurse(root[0], string + '0')
-        recurse(root[1], string + '1')
+        recurse(root[0], string + '0') // 左邊為 0 
+        recurse(root[1], string + '1') // 右邊為 1
       } else {
-        dict[root] = string
+        dict[root] = string // 已經到樹葉節點，設定該字元的編碼。
       }
     }
-    tree.items = tree.pop()[1]
-    recurse(tree.items, '')
+    tree.items = tree.pop()[1] // 取得樹根
+    recurse(tree.items, '') // 對樹上每個節點進行編碼
     var result = ''
     for (var i = 0; i < data.length; i++) {
-      result += dict[data.charAt(i)]
+      result += dict[data.charAt(i)] // 對每個字元編碼後加入結果的 0101.... 字串
     }
-    var header = Object.keys(dict).map(function(e) {
-      return e.charCodeAt(0) + '|' + dict[e]
-    }).join('-')
-    return {header:header, result:result}
+    return {emap:dict, result:result}
   },
   decode: function(h) {
-    var data = h.result.split(''), header = {}
-    h.header.split('-').forEach(function(e) {
-      var values = e.split('|')
-      header[values[1]] = String.fromCharCode(values[0])
-    })
+    var data = h.result.split(''), dmap = {}
+    // 將 emap(ch)=>binary 反轉為 dmap(binary)=>ch    
+    for (let ch in h.emap) {
+      let binary = h.emap[ch]
+      dmap[binary] = ch
+    }
     var result = ''
     while (data.length) {
       var i = 0, cur = ''
       while (data.length) {
         cur += data.shift()
-        if (header.hasOwnProperty(cur)) {
-          result += header[cur]
+        if (dmap.hasOwnProperty(cur)) { // 查查看這個長度的二進位是否在 dmap 中
+          result += dmap[cur] // 有的話就進行編碼
           break
         }
       }
@@ -198,15 +206,37 @@ var enc = Huffman.encode('TESTTESTTESTTESTTESTTESTTESTTEST123abc')
 console.log('encode=', enc)
 var dec = Huffman.decode(enc)
 console.log('decode=', dec)
-
 ```
 
 執行結果
 
 ```
 $ node huffmanCode.js
-encode= { header: '49|1010-50|1001-51|1101-84|0-98|10000-99|10001-83|1011-69|1100-97|111',
-  result: '011001011001100101100110010110011001011001100101100110010110011001011001100101101010100111011111000010001' }
+dict={"1":"1000000","2":"100001","3":"10001","T":"0","a":"1000001","b":"10010","c":"10011","E":"101","S":"11"}
+encode= { emap:
+   [ { ch: '1', binary: '1000000' },
+     { ch: '2', binary: '100001' },
+     { ch: '3', binary: '10001' },
+     { ch: 'T', binary: '0' },
+     { ch: 'a', binary: '1000001' },
+     { ch: 'b', binary: '10010' },
+     { ch: 'c', binary: '10011' },
+     { ch: 'E', binary: '101' },
+     { ch: 'S', binary: '11' } ],
+  result: '0101110010111001011100101110010111001011100101110010111010000001000011000110000011001010011' }
+decode= TESTTESTTESTTESTTESTTESTTESTTEST123abc
+csienqu-teacher:huffmanCode csienqu$ node huffmanCode.js
+encode= { emap:
+   { '1': '1000000',
+     '2': '10001',
+     '3': '100001',
+     T: '0',
+     c: '1000001',
+     b: '10010',
+     a: '10011',
+     E: '101',
+     S: '11' },
+  result: '0101110010111001011100101110010111001011100101110010111010000001000110000110011100101000001' }
 decode= TESTTESTTESTTESTTESTTESTTESTTEST123abc
 ```
 
