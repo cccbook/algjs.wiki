@@ -212,20 +212,6 @@ console.log('decode=', dec)
 
 ```
 $ node huffmanCode.js
-dict={"1":"1000000","2":"100001","3":"10001","T":"0","a":"1000001","b":"10010","c":"10011","E":"101","S":"11"}
-encode= { emap:
-   [ { ch: '1', binary: '1000000' },
-     { ch: '2', binary: '100001' },
-     { ch: '3', binary: '10001' },
-     { ch: 'T', binary: '0' },
-     { ch: 'a', binary: '1000001' },
-     { ch: 'b', binary: '10010' },
-     { ch: 'c', binary: '10011' },
-     { ch: 'E', binary: '101' },
-     { ch: 'S', binary: '11' } ],
-  result: '0101110010111001011100101110010111001011100101110010111010000001000011000110000011001010011' }
-decode= TESTTESTTESTTESTTESTTESTTESTTEST123abc
-csienqu-teacher:huffmanCode csienqu$ node huffmanCode.js
 encode= { emap:
    { '1': '1000000',
      '2': '10001',
@@ -237,6 +223,19 @@ encode= { emap:
      E: '101',
      S: '11' },
   result: '0101110010111001011100101110010111001011100101110010111010000001000110000110011100101000001' }
+decode= TESTTESTTESTTESTTESTTESTTESTTEST123abc
+csienqu-teacher:huffmanCode csienqu$ node huffmanCode.js
+encode= { emap:
+   { '1': '10001',
+     '2': '1000001',
+     '3': '1000000',
+     T: '0',
+     a: '100001',
+     b: '10010',
+     c: '10011',
+     S: '101',
+     E: '11' },
+  result: '0111010011101001110100111010011101001110100111010011101010001100000110000001000011001010011' }
 decode= TESTTESTTESTTESTTESTTESTTESTTEST123abc
 ```
 
