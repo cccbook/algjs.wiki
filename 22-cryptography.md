@@ -54,4 +54,5 @@ decryptText= hello world
 
 ## 參考
 
+* [Node.js加密算法库Crypto](http://blog.fens.me/nodejs-crypto/)
 * [AES-JS：JavaScript 的AES 對稱式資料加密工具- G. T. Wang](https://blog.gtwang.org/programming/javascript-aes-symmetric-encryption-tutorial/)
