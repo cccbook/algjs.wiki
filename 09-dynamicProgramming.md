@@ -111,8 +111,8 @@ dist(ATGCAATCCC,ATGATCCG) = 3
 $ node .\editDistance.js
 dist(ATGCAATCCC,ATGATCCG) = 3
 align(ATGCAATCCC,ATGATCCG)
-b = "ATG A TCCG"
-a = "ATGCAATCCC" 
+b = ATG A TCCG
+a = ATGCAATCCC 
 ```
 
 範例：
