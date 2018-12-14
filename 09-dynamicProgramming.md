@@ -92,7 +92,7 @@ b = "010100010"
 console.log("dist(%s,%s) = %s", a, b, editDistance(a,b))
 
 a = "ATGCAATCCC"
-b = "ATGATCC"
+b = "ATGATCCG"
 console.log("dist(%s,%s) = %s", a, b, editDistance(a,b))
 ```
 
@@ -101,8 +101,21 @@ console.log("dist(%s,%s) = %s", a, b, editDistance(a,b))
 ```
 $ node .\editDistance.js
 dist(010100001,010100010) = 2
-dist(ATGCAATCCC,ATGATCC) = 3
+dist(ATGCAATCCC,ATGATCCG) = 3
 ```
+
+隨堂練習：請印出兩個字串最小編集距離的對齊方式。
+
+範例： 
+```
+$ node .\editDistance.js
+dist(ATGCAATCCC,ATGATCCG) = 3
+align(ATGCAATCCC,ATGATCCG)
+b = "ATG A TCCG"
+a = "ATGCAATCCC" 
+```
+
+範例：
 
 ## 維特比演算法 (Viterbi Algorithm)
 
