@@ -162,4 +162,4 @@ verify(data+xxx)= false
 
 * [Node.js加密算法库Crypto](http://blog.fens.me/nodejs-crypto/)
 * [AES-JS：JavaScript 的AES 對稱式資料加密工具- G. T. Wang](https://blog.gtwang.org/programming/javascript-aes-symmetric-encryption-tutorial/)
-* 進階: 量子電腦 -- https://www.youtube.com/playlist?list=PL50XnIfJxPDWDyea8EbbLe8GHfXkWU7W_
+* 進階: 量子電腦 -- [Quantum Computing Concepts](https://www.youtube.com/playlist?list=PL50XnIfJxPDWDyea8EbbLe8GHfXkWU7W_)
