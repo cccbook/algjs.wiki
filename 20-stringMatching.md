@@ -5,6 +5,7 @@
 * [Wikipedia: Knoth-Morris-Prett 比對法](https://en.wikipedia.org/wiki/Knuth%E2%80%93Morris%E2%80%93Pratt_algorithm)
 
 * [吳昇: 一個演算法研究的故事](https://www.facebook.com/photo.php?fbid=2073153376104649&set=a.311944475558890&type=3)
+    * [A FAST ALGORITHM FOR MULTI-PATTERN SEARCHING](http://webglimpse.net/pubs/TR94-17.pdf)
 
 ## 實作：中文版 Eliza 聊天程式
 
