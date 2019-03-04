@@ -1,5 +1,11 @@
 # 第 20 章 - 字串比對法 String Matching 
 
+## 快速字串比對
+
+* [Wikipedia: Knoth-Morris-Prett 比對法](https://en.wikipedia.org/wiki/Knuth%E2%80%93Morris%E2%80%93Pratt_algorithm)
+
+* [吳昇: 一個演算法研究的故事](https://www.facebook.com/photo.php?fbid=2073153376104649&set=a.311944475558890&type=3)
+
 ## 實作：中文版 Eliza 聊天程式
 
 Eliza 是最早出現的聊天程式之一，該程式曾經成功的欺騙過不少人，讓人們以為他們聊天的對象是真人。
