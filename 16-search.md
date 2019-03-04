@@ -1,5 +1,11 @@
 # 第 16 章 - 搜尋法 Search 
 
+## 二分搜尋法
+
+* [Wikipedia: Binary search algorithm](https://en.wikipedia.org/wiki/Binary_search_algorithm)
+* [二分法找出第一個"1"的位置](https://www.facebook.com/photo.php?fbid=10219613817241425&set=a.1158285882748&type=3)
+
+
 ## 問題一：《狼、羊、甘藍菜》過河的問題
 
 題目:有一個人帶著一匹狼、一頭羊和一棵甘藍菜打算過河到對岸去。他的船很小, 每次只能載兩個東西:
