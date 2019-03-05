@@ -4,11 +4,11 @@
 
 要了解遞迴下降法必須先了解 BNF/EBNF 語法，請先閱讀以下文章！
 
-* [語法理論](https://medium.com/%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7/%E8%AA%9E%E6%B3%95%E7%90%86%E8%AB%96-23bc87126e6)
+* [語法理論 (Medium)](https://medium.com/%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7/%E8%AA%9E%E6%B3%95%E7%90%86%E8%AB%96-23bc87126e6)
 
 關於《語言處理技術》更詳細的內容請參考我寫的以下書籍！
 
-* [電子書：語言處理技術](https://www.slideshare.net/ccckmit/ss-15898210)
+* [電子書：語言處理技術 (SlideShare)](https://www.slideshare.net/ccckmit/ss-15898210)
 
 我們可以用《遞迴下降法》來產生語句，或者撰寫《編譯器程式》！
 
