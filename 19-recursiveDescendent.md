@@ -1,52 +1,46 @@
 # 第 19 章 - 遞迴下降法 Recursive Descendent 
 
+
+## 自動產生語句
+
 * <https://pdos.csail.mit.edu/archive/scigen/>
 
 接著請想想，這種程式該怎麼做呢？
 
 讓我們用一個更簡單的例子示範，那就是自動產生數學運算式。
 
-檔案： @[[genexp]](code/genexp.js)
+檔案： https://github.com/cccbook/algjs/blob/master/code/19-recursiveDescendent/genexp1.js
 
 ```
+var R = require('./random')
+
 // === BNF Grammar =====
 // E = T [+-*/] E | T
 // T = [0-9] | (E)
 
 function print(s) {
-	process.stdout.write(s);
-}
-
-// 用法:randInt(3,7) 會傳回 3,4,5,6,7 其中之一
-function randInt(a, b) { // 隨機傳回一個介於 (a,b) 間的整數 (包含 a, b)
-	return Math.floor((Math.random() * (b-a+1)) + a);
-}
-
-function randChar(str) {
-  var len = str.length;
-  var i = randInt(0, len-1);
-  return str[i];
+  process.stdout.write(s);
 }
 
 function E() {
-	if (randInt(1,10) <= 5) {
-		T(); print(randChar("+-*/")); E();
-	} else {
-		T();
-	}
+  if (R.randInt(1,10) <= 5) {
+    T(); print(R.randChar("+-*/")); E();
+  } else {
+    T();
+  }
 }
 
 function T() {
-	if (randInt(1,10) < 7) {
-		print(randChar("0123456789"));
-	} else {
-		print("("); E(); print(")");
-	}
+  if (R.randInt(1,10) < 7) {
+    print(R.randChar("0123456789"));
+  } else {
+    print("("); E(); print(")");
+  }
 }
 
 for (var i=0; i<10; i++) {
-	E();
-	print("\n");
+  E();
+  print("\n");
 }
 ```
 
@@ -148,7 +142,7 @@ tag=N word=2
 
 ## 編譯數學運算式為中間碼
 
-檔案： parseExp2.js
+檔案： compileExp.js
 
 ```
 /* 語法
@@ -168,20 +162,20 @@ var tagMap={
 var wi = 0;
 
 function isNext(tag) {
-    if (words[wi] === tag) return true;
-    var tagWords=tagMap[tag];
-    if (typeof tagWords === "undefined") 
-        return false;
-    else
-        return (tagWords.indexOf(words[wi])>=0);
+  if (words[wi] === tag) return true;
+  var tagWords=tagMap[tag];
+  if (typeof tagWords === "undefined") 
+    return false;
+  else
+    return (tagWords.indexOf(words[wi])>=0);
 }
 
 function next(tag) {
-     c.log("tag="+tag+" word="+words[wi]);
-    if (isNext(tag)) {
-      return words[wi++];
-    }
-    throw Error("Error !");
+  c.log("tag="+tag+" word="+words[wi]);
+  if (isNext(tag)) {
+    return words[wi++];
+  }
+  throw Error("Error !");
 }
 
 var tempIdx = 0;
@@ -190,30 +184,30 @@ var getTemp=function() {
 }
 // E = T ([+-/*] E)*
 function E() {
-    var t = T();
-    while (isNext("OP")) {
-        var op = next("OP");
-        var e = E();
-        var result = getTemp();
-        console.log(" T%d=T%d%sT%d", result, t, op, e);
-        t = result;
-    }
-    return t;
+  var t = T();
+  while (isNext("OP")) {
+    var op = next("OP");
+    var e = E();
+    var result = getTemp();
+    console.log(" T%d=T%d%sT%d", result, t, op, e);
+    t = result;
+  }
+  return t;
 }
 
 // T = N | (E)
 function T() {
-    if (isNext("N")) {
-        var t = getTemp();
-        var number = next("N");
-        console.log(" T%d=%d", t, number);
-        return t;
-    } else {
-        next("(");
-        var e = E();
-        next(")");
-        return e;
-    }
+  if (isNext("N")) {
+    var t = getTemp();
+    var number = next("N");
+    console.log(" T%d=%d", t, number);
+    return t;
+  } else {
+    next("(");
+    var e = E();
+    next(")");
+    return e;
+  }
 }
 
 var words="3+(5*4)-2";
@@ -224,7 +218,7 @@ E(words);
 執行
 
 ```
-NQU-192-168-60-101:js csienqu$ node parseExp2
+$ node compileExp
 "3+(5*4)-2"
 tag=N word=3
  T0=3
@@ -242,5 +236,4 @@ tag=N word=2
  T4=2
  T5=T3-T4
  T6=T0+T5
-
 ```
