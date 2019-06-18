@@ -28,3 +28,5 @@
 
 * [參考專案](project)
 * [量子電腦](quantum)
+* [平行算法](parallel)
+
