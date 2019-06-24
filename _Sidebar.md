@@ -14,7 +14,6 @@
 16. [搜尋法](16-search)
 18. [轉換領域法](18-transformDomain)
 20. [字串比對法](20-stringMatching)
-21. [框架填充法](21-slotFilling)
 22. [密碼學算法](22-cryptography)
 23. [轉換化約法](23-reduction)
 
@@ -25,7 +24,7 @@
 4. [反傳遞算法](https://cccbook.github.io/algjs/docs/html/04-backPropagation.html)
 5. [遺傳演算法](05-geneticAlgorithm)
 17. [對局搜尋法](17-gameSearch)
-
+21. [框架填充法](21-slotFilling)
 ## 系統程式
 
 19. [遞迴下降法](19-recursiveDescendent)
