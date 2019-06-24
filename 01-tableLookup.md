@@ -1,4 +1,4 @@
-# 第 1 章 - 查表法 Table Lookup
+# 查表法 Table Lookup
 
 ### 翻譯系統 (簡易英翻中)
 
