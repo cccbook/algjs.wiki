@@ -1,4 +1,4 @@
-# 第 15 章 - 圖形演算法 Graph Algorithm
+# 圖形演算法 Graph Algorithm
 
 ## 簡介
 
