@@ -1,4 +1,4 @@
-# 第 10 章 - 分割擊破法 Divide & Conquer
+# 分割擊破法 Divide & Conquer
 
 ## 二分搜尋法
 
