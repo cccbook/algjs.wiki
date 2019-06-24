@@ -1,4 +1,4 @@
-# 第 7 章 - 蒙地卡羅法 Monte-Carlo
+# 蒙地卡羅法 Monte-Carlo
 
 ## 蒙地卡羅演算法 (Monte Carlo Algorithm)
 
