@@ -1,4 +1,4 @@
-# 第 20 章 - 字串比對法 String Matching 
+# 字串比對法 String Matching 
 
 ## 快速字串比對
 
