@@ -1,4 +1,4 @@
-# 第 22 章 - 密碼學算法 Cryptography
+# 密碼學算法 Cryptography
 
 ## 對稱性加解密
 
