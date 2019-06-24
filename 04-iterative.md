@@ -1,4 +1,4 @@
-# 第 8 章 - 迭代法 Iterative 
+# 迭代法 Iterative 
 
 ## 迭代法
 
