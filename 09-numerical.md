@@ -1,4 +1,4 @@
-# 第 13 章 - 數值算法 Numerical 
+# 數值算法 Numerical 
 
 ## 微分
 
