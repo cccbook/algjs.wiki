@@ -1,4 +1,4 @@
-# 第 9 章 - 動態規劃法 Dynamic Programming
+# 動態規劃法 Dynamic Programming
 
 動態規劃是透過表格的方式，逐步由前面的結果推算出後面結果的方法。
 
