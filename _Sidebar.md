@@ -16,6 +16,7 @@
 14. [密碼學算法](14-cryptography)
 15. [轉換化約法](15-reduction)
 
+<!--
 ## AI 算法
 
 2. [爬山演算法](02-hillClimbing)
@@ -29,6 +30,7 @@
 ## 系統程式
 
 19. [遞迴下降法](19-recursiveDescendent)
+-->
 
 ## 參考資源
 
